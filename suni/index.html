@@ -1,0 +1,74 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>suni | De todo, en un solo lugar</title><link rel="stylesheet" href="css/styles.css"><script defer src="js/config.js"></script><script defer src="js/products.js"></script><script defer src="js/app.js"></script><script defer src="js/cart.js"></script></head>
+
+<body><div class="announcement">Pequeños gustos, grandes hallazgos ✳</div><header><div class="head wrap"><a class="logo" href="#inicio">suni<span>✳</span></a><form id="search" role="search"><input id="query" type="search" placeholder="¿Qué estás buscando?" aria-label="Buscar productos"><button aria-label="Buscar">⌕</button></form><button id="menu" aria-expanded="false" aria-controls="nav">☰ Menú</button><a class="contact" href="#visitanos">Visítanos ↗</a>
+<button id="cart-open"
+        class="cart-trigger"
+        type="button"
+        aria-label="Abrir carrito">
+
+    <svg width="23" height="23"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <path d="M4 7h16l1 14H3L4 7Z"/>
+        <path d="M8 8V5a4 4 0 0 1 8 0v3"/>
+
+    </svg>
+
+    <span id="cart-count">0</span>
+</button>
+
+</div><nav id="nav" class="wrap" aria-label="Categorías"></nav></header><main id="home"><section class="hero wrap" id="inicio"><div class="hero-copy"><small>ENCUENTRA TUS NUEVOS FAVORITOS</small><h1>De todo, en un solo lugar<span>.</span></h1><p>Detalles para ti, para tu hogar y para las personas que más quieres.</p><a class="btn" href="#catalogo">Explorar catálogo ↗</a></div><img src="images/hero.svg" alt="Ilustraciones de productos de SUNI"></section><section class="wrap section reveal" id="categorias"><div class="heading"><div><small>UN MUNDO DE POSIBILIDADES</small><h2>Encuentra lo que te gusta</h2></div></div><div id="categories" class="categories"></div></section><section class="wrap section reveal"><div class="heading"><h2>Recién llegados</h2><a href="#catalogo?tag=novedad">Ver novedades ↗</a></div><div class="products" id="new"></div></section><section class="wrap section reveal"><div class="gift"><div><small>DETALLES QUE HACEN SONREÍR</small><h2>Regala algo especial ♡</h2><p>Porque cualquier día es una buena ocasión.</p><a class="btn" href="#catalogo?tag=regalo">Descubrir regalos ↗</a></div><img src="images/peluche.svg" alt="Ilustración de un osito"></div><div class="products" id="gifts"></div></section><section class="wrap section reveal"><div class="heading"><h2>Ofertas que enamoran</h2><a href="#catalogo?tag=oferta">Ver ofertas ↗</a></div><div class="products" id="offers"></div></section></main><main id="catalog" hidden class="wrap section"><a href="#inicio">Inicio</a> / Catálogo<div id="catalog-banner"><small>EXPLORA SUNI</small><h1 id="catalog-title">Catálogo</h1></div><div class="filters"><div id="subfilters"></div><label>Ordenar <select id="sort"><option value="default">Relevancia</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option></select></label></div><p id="count" role="status"></p><div id="results" class="products"></div></main><main id="product-view" hidden class="wrap section"></main><footer id="visitanos"><div class="wrap footer"><div><a class="logo" href="#inicio">suni<span>✳</span></a><p>De todo, en un solo lugar.</p></div><div><h3>Visítanos</h3><p id="address"></p><p id="hours"></p></div><div><h3>Estamos para ayudarte</h3><a id="footer-wa" target="_blank" rel="noopener">WhatsApp ↗</a></div></div><div class="wrap copyright">© <span id="year"></span> SUNI</div></footer><a id="floating" class="floating" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">WhatsApp ↗</a><dialog id="detail"><button class="close" aria-label="Cerrar detalle">×</button><div id="detail-content"></div></dialog><dialog id="cart-panel" aria-labelledby="cart-title">
+
+    <div class="cart-layout">
+
+        <div class="cart-header">
+            <div>
+                <small>TUS FAVORITOS</small>
+                <h2 id="cart-title">Mi carrito</h2>
+            </div>
+
+            <button id="cart-close"
+                    type="button"
+                    aria-label="Cerrar carrito">
+                ×
+            </button>
+        </div>
+
+        <div id="cart-items"></div>
+
+        <div class="cart-footer">
+
+            <button id="cart-clear" type="button">
+                Vaciar carrito
+            </button>
+
+            <div class="cart-total-row">
+                <span>Total estimado</span>
+                <strong id="cart-total">₡0</strong>
+            </div>
+
+            <p class="cart-disclaimer">
+                Precios y disponibilidad sujetos a confirmación.
+            </p>
+
+            <button id="cart-whatsapp" type="button">
+                Consultar carrito por WhatsApp ↗️
+            </button>
+
+            <button id="cart-continue" type="button">
+                Seguir explorando
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<div id="cart-toast" role="status" aria-live="polite"></div>
+</body></html>
