@@ -112,15 +112,55 @@ const Cart = (() => {
         save();
     }
 
+    // Cierre animado: el panel se desliza hacia la derecha antes de cerrarse
+    let closeTimer = null;
+
+    function finishClose() {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+        panel.removeEventListener('animationend', onCloseEnd);
+        panel.classList.remove('is-closing');
+        if (panel.open) panel.close();
+    }
+
+    function onCloseEnd(e) {
+        if (e.target === panel) finishClose();
+    }
+
     function open() {
+        if (closeTimer) {
+            // Se vuelve a abrir mientras se estaba cerrando
+            clearTimeout(closeTimer);
+            closeTimer = null;
+            panel.removeEventListener('animationend', onCloseEnd);
+            panel.classList.remove('is-closing');
+        }
         if (!panel.open) {
             panel.showModal();
         }
     }
 
     function close() {
-        panel.close();
+        if (!panel.open || closeTimer) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            panel.close();
+            return;
+        }
+        panel.classList.add('is-closing');
+        panel.addEventListener('animationend', onCloseEnd);
+        // Respaldo por si la animación no llega a terminar
+        closeTimer = setTimeout(finishClose, 450);
     }
+
+    // La tecla Escape también cierra con la animación
+    panel.addEventListener('cancel', e => {
+        e.preventDefault();
+        close();
+    });
+
+    panel.addEventListener('close', () => {
+        if (closeTimer) finishClose();
+    });
 
     function getWhatsAppMessage() {
         const lines = getItems().map(p =>

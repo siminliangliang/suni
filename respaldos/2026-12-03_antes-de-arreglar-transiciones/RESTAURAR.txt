@@ -1,0 +1,14 @@
+RESPALDO ANTES DE ARREGLAR LAS TRANSICIONES (3 de diciembre de 2026)
+
+Contiene los archivos tal como estaban antes del cambio "[transiciones]":
+  index.html
+  js/app.js
+  css/styles.css
+
+PARA VOLVER ATRÁS
+1. Copie estos 3 archivos encima de los del sitio (carpeta suni/suni/suni),
+   cada uno en su misma ubicación (index.html, js/app.js, css/styles.css).
+2. Recargue la página con Ctrl + F5.
+
+Nada más cambió: productos, fotos, config.js, cart.js, faq.js y products.js
+no se tocaron en este arreglo.
